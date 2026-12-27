@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корочки.есть</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="role-user">
+<header class="site-header">
+    <div class="container header-container">
+        <a href="/" class="logo-link">
+            <span class="logo-img">🎓</span>
+            <span class="logo-text">Корочки.Есть</span>
+        </a>
+        <nav class="main-nav">
+            <a href="#" onclick="showTab('home')">Главная</a>
+            <a href="#" id="requestsLink" onclick="showTab('requests')">Мои заявки</a>
+            <a href="#" id="newLink" onclick="showTab('new')">Подать заявку</a>
+            <a href="#" onclick="showTab('admin')" id="adminLink" style="display:none;">Админ-панель</a>
+        </nav>
+        <div class="auth-buttons" id="authButtons"></div>
+    </div>
+</header>
+
+<main class="site-main">
+    <div class="container">
+        <div id="tab-home">
+            <div class="slider" id="slider">
+                <div class="slide active"><img src="/static/media/slide1.jpg" alt="Слайд 1"></div>
+                <div class="slide"><img src="/static/media/slide2.jpg" alt="Слайд 2"></div>
+                <div class="slide"><img src="/static/media/slide3.jpg" alt="Слайд 3"></div>
+                <div class="slide"><img src="/static/media/slide4.jpg" alt="Слайд 4"></div>
+                <button class="slider-prev">◀</button>
+                <button class="slider-next">▶</button>
+            </div>
+            <p>Портал «Корочки.есть» — запись на онлайн-курсы дополнительного профессионального образования.</p>
+        </div>
+
+        <div id="tab-register" style="display:none;">
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <input type="text" id="regFio" placeholder="ФИО" required>
+                <input type="text" id="regLogin" placeholder="Логин" required>
+                <input type="password" id="regPassword" placeholder="Пароль" required>
+                <input type="password" id="regConfirm" placeholder="Подтверждение пароля" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="tel" id="regPhone" placeholder="+7 (___) ___-__-__" required>
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+            <p id="registerError" style="color:red;"></p>
+        </div>
+
+        <div id="tab-login" style="display:none;">
+            <h2>Вход</h2>
+            <form id="loginForm">
+                <input type="text" id="loginLogin" placeholder="Логин" required>
+                <input type="password" id="loginPassword" placeholder="Пароль" required>
+                <button type="submit">Войти</button>
+            </form>
+            <p id="loginError" style="color:red;"></p>
+        </div>
+
+        <div id="tab-requests" style="display:none;">
+            <h2>Мои заявки</h2>
+            <div id="requestsList"></div>
+        </div>
+
+        <div id="tab-new" style="display:none;">
+            <h2>Подача заявки</h2>
+            <form id="newRequestForm">
+                <select id="courseId"></select>
+                <select id="paymentId"></select>
+                <input type="date" id="dataNach" required>
+                <button type="submit">Оформить заявку</button>
+            </form>
+        </div>
+
+        <div id="tab-admin" style="display:none;">
+            <h2>Панель администратора</h2>
+            <div id="adminList"></div>
+        </div>
+    </div>
+</main>
+
+<script src="/static/js/script.js"></script>
+</body>
+</html>
+EOF
